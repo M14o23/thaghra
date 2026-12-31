@@ -337,6 +337,24 @@ def epss_for(items):
                 it["epss"] = None
 
 
+SITE = "https://m14o23.github.io/thaghra/"
+
+
+def feed(items):
+    """feed.xml: the newest exploited CVEs as an RSS feed."""
+    def x(t):
+        return html.escape(t or "", quote=False)
+    rows = []
+    for it in items:
+        d = datetime.strptime(it["kev"]["added"], "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 +0000")
+        link = SITE + "#/cve/" + it["id"]
+        rows.append("<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s</guid><pubDate>%s</pubDate><description>%s</description></item>"
+                    % (x("%s · %s %s" % (it["id"], it["vendor"], it["product"])), link, it["id"], d, x(it["summary"] or it["description"])))
+    body = ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\"><channel><title>Thaghra · newest exploited CVEs</title><link>%s</link>"
+            "<description>Vulnerabilities that attackers started using, with the fix.</description><language>en</language>\n%s\n</channel></rss>\n") % (SITE, "\n".join(rows))
+    (DATA.parent / "feed.xml").write_text(body, encoding="utf-8")
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--nca-back":
         return nca_backfill(int(sys.argv[2]))
@@ -389,6 +407,7 @@ def main():
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(out_path)
     print("wrote data/cves.json:", len(items), "CVEs")
+    feed(items)
     # every other exploited CVE, as short rows (records are cached in data/raw after the first run)
     have = {x["id"] for x in items}
     rest = sorted((v for v in vulns if v["cveID"] not in have), key=lambda v: (v["dateAdded"], v["cveID"]), reverse=True)

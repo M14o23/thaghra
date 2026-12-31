@@ -104,6 +104,7 @@ def build_year(year, tmpdir):
         print("  %d: download failed, keeping old files" % year, flush=True)
         return False
     rows, vend, prod, sev = [], collections.Counter(), collections.Counter(), collections.Counter()
+    byv = collections.defaultdict(list)
     for cve in records(gz):
         if cve.get("vulnStatus") == "Rejected" or not cve.get("id"):
             continue
@@ -116,14 +117,20 @@ def build_year(year, tmpdir):
         pairs = pairs_of(cve)
         rows.append([cve["id"], s, (cve.get("published") or "")[:10], desc[:150], "|".join(pairs[:6])])
         sev[sev_of(s)] += 1
-        for v in {p.split(":")[0] for p in pairs}:
+        mine = collections.defaultdict(list)
+        for p in pairs:
+            v, name = p.split(":", 1)
+            mine[v].append(name)
+        for v, names in mine.items():
             vend[v] += 1
+            byv[v].append([cve["id"], s, (cve.get("published") or "")[:10], "|".join(names[:40])])
         for p in pairs:
             prod[p] += 1
     os.remove(gz)
     rows.sort(key=lambda r: (r[2], r[0]), reverse=True)
     months = write_months(year, rows)
     write(os.path.join(CACHE, "%d.json" % year), {"count": len(rows), "months": months, "sev": sev, "vend": vend, "prod": prod})
+    write(os.path.join(CACHE, "%d.v.json" % year), byv)
     print("  %d: %d CVEs" % (year, len(rows)), flush=True)
     return True
 
@@ -150,7 +157,7 @@ def write(path, obj):
 def aggregate():
     years, vend, prod, total = [], collections.Counter(), collections.Counter(), 0
     for name in sorted(os.listdir(CACHE)):
-        if not name[:4].isdigit():
+        if not name[:4].isdigit() or name.endswith(".v.json"):
             continue
         with open(os.path.join(CACHE, name), encoding="utf-8") as f:
             c = json.load(f)
@@ -181,6 +188,25 @@ def aggregate():
     print("total %d CVEs, %d vendors in picker" % (total, len(picker)), flush=True)
 
 
+def vendor_files():
+    """data/v/<n>.json: every CVE of vendor number n in data/vendors.json, newest first."""
+    with open(os.path.join(ROOT, "data", "vendors.json"), encoding="utf-8") as f:
+        number = {v[0]: i for i, v in enumerate(json.load(f))}
+    rows = collections.defaultdict(list)
+    for name in sorted(os.listdir(CACHE)):
+        if name.endswith(".v.json"):
+            with open(os.path.join(CACHE, name), encoding="utf-8") as f:
+                for v, part in json.load(f).items():
+                    if v in number:
+                        rows[v].extend(part)
+    out = os.path.join(ROOT, "data", "v")
+    os.makedirs(out, exist_ok=True)
+    for v, part in rows.items():
+        part.sort(key=lambda r: (r[2], r[0]), reverse=True)
+        write(os.path.join(out, "%d.json" % number[v]), part)
+    print("vendor files: %d" % len(rows), flush=True)
+
+
 def main():
     os.makedirs(IDX, exist_ok=True)
     os.makedirs(CACHE, exist_ok=True)
@@ -191,6 +217,7 @@ def main():
             if FIRST_YEAR <= y <= this_year:
                 build_year(y, tmp)
                 aggregate()
+    vendor_files()
 
 
 if __name__ == "__main__":

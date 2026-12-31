@@ -6,14 +6,17 @@ Thaghra puts that on one page.
 
 Live: https://m14o23.github.io/thaghra/
 
+![Thaghra home page](docs/screenshot.png)
+
 ## What it does
 
-- **Latest exploited CVEs.** The vulnerabilities attackers are using now, each with the fixed version, the vendor's solution and workaround, and what to do until you update.
+- **Exploited CVEs and public exploits.** Vulnerabilities attackers are using, or whose exploit code is public, each with the fixed version, the vendor's solution and workaround, and what to do until you update.
 - **All CVEs.** Every published CVE since 2002, searchable by number, vendor, product or keyword.
 - **My products.** Pick what you run and see only the CVEs that affect you. The list stays in your browser.
 - **Management report.** One click gives a printable report: priority, required action and a preliminary estimate of the impact (restart, downtime, suggested window).
 - **Saudi context.** Matching NCA alerts and the related ECC-2:2024 controls next to each step.
 - **Statistics.** Products and vendors with the most CVEs, and CVEs per year.
+- **CSV export and RSS** for the lists you care about.
 - English by default, Arabic one click away.
 
 ## Run it locally
@@ -22,8 +25,8 @@ You need Python 3 and curl. Nothing else.
 
 ```
 python tools/fetch.py            # latest exploited CVEs and NCA alerts
-python tools/exploits.py         # public exploit references
 python tools/build_index.py      # full CVE index, first run takes a few minutes
+python tools/exploits.py         # public exploit references
 python -m http.server 5700
 ```
 

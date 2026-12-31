@@ -2,29 +2,29 @@
 'use strict';
 const T = {
 en: {
-  tagline:'Exploited CVEs, mitigated', nav_latest:'Latest CVEs', nav_how:'How it works', nav_sources:'Sources',
-  bar_new:'Newest exploited CVE', bar_cta:'See mitigation',
+  tagline:'Exploited CVEs, mitigated', nav_latest:'Latest CVEs', 
+  
   eyebrow:'Updated', h1:'New exploited CVEs. And <em>how to mitigate</em> them.',
   sub:'Every vulnerability attackers are using right now, with the fixed version, the vendor guidance and what to do until you update.',
   search_ph:'Search by CVE, vendor or product', search_btn:'Search',
   st_total:'exploited CVEs tracked', st_month:'added this month', st_year:'added this year', st_ransom:'linked to ransomware',
-  latest_h:'Latest exploited CVEs', latest_p:'The newest vulnerabilities attackers are using. Open any of them for the full fix.',
-  f_all:'All', f_critical:'Critical', f_due:'Used in ransomware', f_noauth:'No login needed', f_fix:'Fix available', f_nca:'Saudi NCA alert',
-  showing:(a,b)=>`Showing ${a} of ${b}`, sort_new:'Newest first', sort_cvss:'Highest CVSS', sort_epss:'Highest EPSS', sort_due:'Nearest deadline',
+  latest_h:'Exploited CVEs and public exploits', latest_p:'Vulnerabilities attackers are using, or whose exploit code is public. Open any of them for the fix.',
+  f_all:'All', f_critical:'Critical', f_noauth:'No login needed', f_fix:'Fix available', f_nca:'Saudi NCA alert',
+  showing:(a,b)=>`Showing ${a} of ${b}`, sort_new:'Newest first', sort_cvss:'Highest CVSS', sort_epss:'Highest EPSS', 
   view:'Mitigation →', more:'Show more', empty:'Nothing matches. Try a vendor name or a CVE number.',
   fix_yes:'Fix available', fix_no:'No fixed version listed', ransom:'Ransomware', added:'Exploited since', due:'Due', overdue:d=>`Overdue ${d}d`, today:'Due today', left:d=>`${d}d left`,
   how_h:'How it works', how_p:'Three steps, repeated every day.',
-  s1_h:'New exploited CVEs, every day', s1_p:'Every day the site picks up the vulnerabilities attackers have started using.',
-  s2_h:'We enrich each CVE', s2_p:'Affected and fixed versions, the vendor solution and workaround, severity scores and Saudi NCA alerts.',
-  s3_h:'You get the mitigation', s3_p:'Which version to update to, what the vendor recommends, and what to do until you update.',
-  src_h:'Public sources only', src_p:'Everything here comes from these feeds. Nothing is invented and nothing is behind a login.',
-  src1:'Which CVEs are exploited, deadline, required action', src2:'Description, affected and fixed versions, vendor guidance', src3:'Probability of exploitation in the next 30 days', src4:'Exploitation, automatable and technical impact (SSVC)', src5:'Security alerts issued for entities in Saudi Arabia', src6:'Essential Cybersecurity Controls linked to each step',
-  foot_note:'Thaghra is an open service built on public data. Always confirm against the vendor advisory before you change production.', gen:'Data refreshed',
+  
+  
+  
+  
+  
+  
   crumb:'Latest CVEs', exploited:'Exploited in the wild', t_expl:'Exploitation', t_expl_v:'Confirmed', t_expl_s:d=>`Since ${d}`,
-  t_cvss:'CVSS', t_epss:'EPSS', t_epss_s:p=>`Higher than ${p}% of all CVEs`, t_due:'CISA deadline', na:'n/a', no_score:'No score published',
+  t_cvss:'CVSS', t_epss:'EPSS', t_epss_s:p=>`Higher than ${p}% of all CVEs`, na:'n/a', no_score:'No score published',
   mit_h:'Mitigation', mit_s:'What to do, in order',
-  m_patch:'Patch to a fixed version', m_patch_from:'', m_patch_sol:'The fixed versions are in the vendor text in the next step.', m_patch_none:'No fixed version has been announced yet. Check the vendor advisory below.',
-  m_vendor:'Vendor guidance', m_vendor_from:'', m_sol:'Solution', m_wk:'Workaround', m_wk_none:'The vendor states there is no workaround. Patching is the only fix.',
+  m_patch:'Patch to a fixed version', m_patch_sol:'The fixed versions are in the vendor text in the next step.', m_patch_none:'No fixed version has been announced yet. Check the vendor advisory below.',
+  m_vendor:'Vendor guidance', m_sol:'Solution', m_wk:'Workaround', m_wk_none:'The vendor states there is no workaround. Patching is the only fix.',
   m_vendor_none:'The vendor has not published a written solution or workaround. See their advisory.',
   m_interim:'Until you patch', m_interim_from:'General guidance from Thaghra, based on how the attack works. It is not vendor text.',
   g_net:'Take the affected interface off the internet. Limit it to a management network or a VPN.',
@@ -34,19 +34,30 @@ en: {
   g_local:'It needs local access. Start with shared hosts and anything reachable over remote desktop.',
   g_adj:'It needs access to the same network segment. Segment the affected devices away from user networks.',
   g_hunt:'It is being exploited now. Check logs for compromise from before you patched. A patch does not remove an attacker who is already in.',
-  m_cisa:'Meet the deadline', m_cisa_from:'Source: CISA KEV required action', m_cisa_due:d=>`CISA requires US federal agencies to fix this by ${d}. Treat it as your outer limit.`,
-  open_adv:'Open vendor advisory', open_nvd:'NVD entry', open_cve:'CVE record',
+  
+  open_adv:'Open vendor advisory', 
   aff_h:'Affected versions', aff_p:'Product', aff_r:'Affected', aff_f:'Fixed in', aff_none:'No version data has been published.',
-  facts_h:'Facts', k_vendor:'Vendor', k_product:'Product', k_pub:'Published', k_upd:'Record updated', k_added:'Exploitation confirmed', k_due:'Deadline', k_ransom:'Ransomware use', k_cna:'Assigned by', k_vector:'Vector',
+  facts_h:'Facts', k_vendor:'Vendor', k_product:'Product', k_pub:'Published', k_upd:'Record updated', k_added:'Exploitation confirmed', k_ransom:'Ransomware use', k_cna:'Assigned by', k_vector:'Vector',
   known:'Known', unknown:'Unknown', ssvc_h:'Exploitation assessment', ssvc_e:'Exploitation', ssvc_a:'Automatable', ssvc_t:'Technical impact',
   cwe_h:'Weakness', refs_h:'References', prev:'← Newer', next:'Older →', notfound:'This CVE is not in the current data set.', back:'Back to the list',
   src_note:'Technical text is shown in English as published.',
-  nca_h:'Saudi National Cybersecurity Authority', nca_alert:'NCA alert', nca_exact:'Alert issued by the NCA for the same vendor advisory', nca_vendor:'', nca_none:'No NCA alert linked to this CVE in the alerts we have collected.', nca_no:'Warning number', nca_open:'Open the alert on nca.gov.sa', nca_chip:'NCA alert',
+  nca_h:'Saudi National Cybersecurity Authority', nca_exact:'Alert issued by the NCA for the same vendor advisory', nca_none:'No NCA alert linked to this CVE in the alerts we have collected.', nca_no:'Warning number', nca_open:'Open the alert on nca.gov.sa', nca_chip:'NCA alert',
   ecc_h:'Related controls (ECC)', ecc_from:'Mapping by Thaghra between the mitigation steps and the Essential Cybersecurity Controls (ECC-2:2024). Not an official NCA classification.',
   by:'Prepared by', by_name:'Mohammed Alharthi', ex_h:'Public exploit code', ex_from:'Exploit code for this CVE is public, so expect more attackers to try it.', ex_chip:'Public exploit', gh_h:'Fixed package versions',
-  nav_all:'All CVEs', nav_my:'My products', nav_stats:'Statistics', loading:'Loading…', home_all:'Search the full repository →', src7:'The full CVE repository, products and scores',
+  title_home:'Thaghra · Exploited CVEs and how to fix them', meta_desc:'Exploited vulnerabilities with the fixed version, what to do until you update, Saudi NCA alerts and a report for management.',
+  err_net:'Could not load this CVE right now. Check your connection and try again.', retry:'Try again', csv:'Export CSV', 
+  ab_h:'About Thaghra', ab_p:'What this site is, what is exact in it and what is an estimate.',
+  ab1_h:'What it is', ab1:'Thaghra is a personal project by Mohammed Alharthi. It puts what a security team needs about a vulnerability on one page: is it exploited, which version fixes it, what to do until you update, and what to tell management.',
+  ab2_h:'What is exact', ab2:'Descriptions, affected and fixed versions, severity scores and vendor solutions are shown as they were published in the official record of each CVE and in the vendor advisory.',
+  ab3_h:'What is an estimate', ab3d:'Steps under "Until you update" are general guidance based on how the attack works, not vendor text.',
+  ab4_h:'Before you change anything', ab4:'Read the vendor advisory and test the update first. This site helps you decide faster. It does not replace the vendor or your change process.',
+  ab5_h:'Your data', ab5:'No account and no tracking. Your product list and the name on your report are saved in this browser only.',
+  ab6_h:'Contact', ab6:'Found a mistake or have an idea? Message me on LinkedIn.',
+  nav_about:'About', rss:'RSS', s1_h:'New exploited CVEs, every day', s1_p:'Every day the site picks up the vulnerabilities attackers have started using.', s2_h:'We enrich each CVE', s2_p:'Affected and fixed versions, the vendor solution and workaround, severity scores and Saudi NCA alerts.', s3_h:'You get the mitigation', s3_p:'Which version to update to, what the vendor recommends, and what to do until you update.',
+  f_kev:'Exploited in attacks', f_ex:'Public exploit code',
+  nav_all:'All CVEs', nav_my:'My products', nav_stats:'Statistics', loading:'Loading…', home_all:'Search the full repository →', 
   all_h:'All CVEs', all_p:'Every published CVE, searchable.', all_sub:(n,d)=>`${n} CVEs, updated ${d}. Open any CVE for its details and fix.`, all_years:'All years', all_months:'All months', all_kev:'Exploited only', all_need_q:'Type at least 3 characters, then press Search, to search all years.', all_prog:(a,b,n)=>`Searching ${a} of ${b} months · ${n} matches`, all_none:'The repository index is not built yet. Run: python tools/build_index.py', all_ph:'Search by CVE number, vendor, product or keyword', sev_all:'Any severity',
-  not_kev:'No known exploitation', t_notkev_v:'Not listed', t_notkev_s:'No exploitation recorded so far', t_pub:'Published', live_note:'Loaded live from the CVE record.',
+  not_kev:'No known exploitation', t_notkev_v:'Not listed', t_notkev_s:'No exploitation recorded so far', t_pub:'Published', 
   prio:{now:'Act now', week:'This week', month:'Within 30 days', plan:'Next maintenance cycle'}, prio_from:'Priority is a fixed rule by Thaghra: exploited, or EPSS of 50% or more = act now. CVSS 9 or more, EPSS 10% or more, or remote attack without login = this week. CVSS 7 or more = within 30 days.',
   imp_h:'Preliminary expected impact of applying the fix', imp_from:'The preliminary expected impact is a first estimate by Thaghra from the product type. It is not vendor text. Confirm it in the vendor advisory before you schedule.', imp_restart:'Restart', imp_down:'Downtime', imp_win:'Suggested window', imp_vendor:'The vendor text for this CVE mentions a restart or reboot.',
   imp:{net:['Device reboot, in most firmware updates','About 10 to 30 minutes per device. Close to zero with an HA pair updated one node at a time','After working hours, in an approved change window'],
@@ -57,38 +68,38 @@ en: {
     lib:['No restart of its own. Applications that include it must be rebuilt and redeployed','Depends on the release process of each application','With the next release, or an emergency release if it is exploited'],
     unknown:['Cannot be told from the product type','Check the vendor advisory','Agree a change window after reading the advisory']},
   rep_btn:'Management report',
-  my_h:'My products', my_p:'Pick the products you run. You see only the CVEs that affect them, and you get a report you can take to management. Your list stays in this browser.', my_pick:'Choose your products', my_ph:'Type a vendor or product, for example fortinet or exchange', my_sel:'Your products', my_none_sel:'Nothing selected yet.', my_allof:v=>`All ${v} products`, my_allp:'all products', my_period:'Period', my_p3:'Published in the last 3 months', my_p12:'Published in the last 12 months', my_p24:'Published in the last 24 months', my_tot:'CVEs affecting your products', my_kev:'Exploited', my_crit:'Critical', my_high:'High', my_empty:'No CVEs for your products in this period.', my_start:'Add at least one product to see its CVEs.', my_clear:'Clear all', my_vendors:'Vendors', my_products:'Products', my_nores:'No vendor or product with that name.',
-  rep_h:'Vulnerability remediation report', rep_scope_my:(p,m)=>`Scope: ${p}. CVEs published in the last ${m} months.`, rep_scope_one:'Scope: one CVE.', rep_date:'Report date', rep_for:'Prepared for', rep_org_ph:'Organisation or department', rep_print:'Print or save as PDF', rep_back:'← Back',
+  my_h:'My products', my_p:'Pick the products you run. You see only the CVEs that affect them, and you get a report you can take to management. Your list stays in this browser.', my_pick:'Choose your products', my_ph:'Type a vendor or product, for example fortinet or exchange', my_sel:'Your products', my_none_sel:'Nothing selected yet.', my_allof:v=>`All ${v} products`, my_allp:'all products', my_period:'Period', my_p12:'Published in the last 12 months', my_p24:'Published in the last 24 months', my_tot:'CVEs affecting your products', my_kev:'Exploited', my_crit:'Critical', my_high:'High', my_empty:'No CVEs for your products in this period.', my_start:'Add at least one product to see its CVEs.', my_clear:'Clear all', my_vendors:'Vendors', my_products:'Products', my_nores:'No vendor or product with that name.',
+  rep_h:'Vulnerability remediation report', rep_scope_my:(p,m)=>`Scope: ${p}. CVEs published in the last ${m} months.`, rep_scope_all:p=>`Scope: ${p}. All published CVEs.`, my_pall:'All years', my_p60:'Published in the last 5 years', rep_scope_one:'Scope: one CVE.', rep_date:'Report date', rep_for:'Prepared for', rep_org_ph:'Organisation or department', rep_print:'Print or save as PDF', rep_back:'← Back',
   rep_t_total:'Items in this report', rep_t_now:'Act now', rep_t_week:'This week', rep_t_restart:'Need a restart or outage', rep_sum:'Summary for management',
   rep_s1:(n,k)=>`${n} ${n === 1 ? 'vulnerability affects' : 'vulnerabilities affect'} the products in scope. ${k} ${k === 1 ? 'is' : 'are'} being exploited by attackers now.`, rep_s2:(a,b)=>`${a} need action now and ${b} within a week.`, rep_s3:n=>`${n} of the fixes are expected to need a restart or a short outage, so they need an approved maintenance window.`, rep_s4:'Decision needed: approve the maintenance windows below and name an owner for each item.', rep_top:(a,b)=>`This report lists the ${a} highest-priority items out of ${b}.`,
-  rep_c_cve:'CVE and product', rep_c_sev:'Severity', rep_c_prio:'Priority', rep_c_act:'Required action', rep_c_imp:'Preliminary expected impact', rep_upd:'Update to', rep_adv:'Follow the vendor advisory', rep_due:'CISA deadline', rep_notes:'How to read this report', rep_n3:'Sources: NVD, CVE.org, CISA KEV and FIRST EPSS. Produced by Thaghra, an open service. This is not an official document.', rep_empty:'Nothing to report. Add your products in My products first.', rep_building:(a,b)=>`Building the report · ${a} of ${b}`, rep_interim:'Until the update is applied',
-  sx_h:'Statistics', sx_p:'Counts across every published CVE.', sx_names:'Names as recorded in NVD.', sx_prod:'Products with the most CVEs', sx_vend:'Vendors with the most CVEs', sx_year:'CVEs published per year', sx_kvend:'Vendors with the most exploited CVEs', sx_kprod:'Products with the most exploited CVEs', sx_t_total:'CVEs in the repository', sx_t_kev:'Exploited', sx_t_this:y=>`Published in ${y}`,
+  rep_c_cve:'CVE and product', rep_c_sev:'Severity', rep_c_prio:'Priority', rep_c_act:'Required action', rep_c_imp:'Preliminary expected impact', rep_upd:'Update to', rep_adv:'Follow the vendor advisory', rep_notes:'How to read this report', rep_empty:'Nothing to report. Add your products in My products first.', rep_building:(a,b)=>`Building the report · ${a} of ${b}`, rep_interim:'Until the update is applied',
+  sx_h:'Statistics', sx_p:'Counts across every published CVE.', sx_prod:'Products with the most CVEs', sx_vend:'Vendors with the most CVEs', sx_year:'CVEs published per year', sx_kvend:'Vendors with the most exploited CVEs', sx_kprod:'Products with the most exploited CVEs', sx_t_total:'CVEs in the repository', sx_t_kev:'Exploited', sx_t_this:y=>`Published in ${y}`,
   sev:{CRITICAL:'Critical',HIGH:'High',MEDIUM:'Medium',LOW:'Low'},
 },
 ar: {
-  tagline:'الثغرات المستغلة وطريقة الحماية منها', nav_latest:'آخر الثغرات', nav_how:'كيف تعمل الخدمة', nav_sources:'المصادر',
-  bar_new:'أحدث ثغرة مستغلة', bar_cta:'اعرض الحل',
+  tagline:'الثغرات المستغلة وطريقة الحماية منها', nav_latest:'آخر الثغرات', 
+  
   eyebrow:'آخر تحديث', h1:'أحدث الثغرات المستغلة، و<em>طريقة الحماية</em> منها.',
   sub:'كل ثغرة يستغلها المهاجمون حالياً، ومعها الإصدار الآمن وتوصيات الشركة المصنّعة وما تفعله قبل التحديث.',
   search_ph:'ابحث برقم الثغرة (CVE) أو اسم الشركة أو المنتج', search_btn:'بحث',
   st_total:'ثغرة مستغلة فعلياً', st_month:'أضيفت هذا الشهر', st_year:'أضيفت هذه السنة', st_ransom:'استُخدمت في هجمات الفدية',
-  latest_h:'أحدث الثغرات المستغلة', latest_p:'أحدث الثغرات التي يستغلها المهاجمون. اضغط على أي ثغرة لعرض الحل كاملاً.',
-  f_all:'الكل', f_critical:'حرجة', f_due:'استُخدمت في هجمات الفدية', f_noauth:'لا تحتاج تسجيل دخول', f_fix:'يوجد تحديث', f_nca:'نبّهت عليها الهيئة (NCA)',
-  showing:(a,b)=>`عرض ${a} من ${b}`, sort_new:'الأحدث أولاً', sort_cvss:'الأعلى خطورة (CVSS)', sort_epss:'الأعلى احتمالاً (EPSS)', sort_due:'الأقرب مهلة',
+  latest_h:'الثغرات المستغلة والتي لها كود استغلال', latest_p:'ثغرات يستغلها المهاجمون فعلياً، أو كود استغلالها منشور للعامة. اضغط على أي ثغرة لعرض الحل.',
+  f_all:'الكل', f_critical:'حرجة', f_noauth:'لا تحتاج تسجيل دخول', f_fix:'يوجد تحديث', f_nca:'نبّهت عليها الهيئة (NCA)',
+  showing:(a,b)=>`عرض ${a} من ${b}`, sort_new:'الأحدث أولاً', sort_cvss:'الأعلى خطورة (CVSS)', sort_epss:'الأعلى احتمالاً (EPSS)', 
   view:'عرض الحل ←', more:'عرض المزيد', empty:'لا توجد نتائج. جرّب اسم شركة أو رقم ثغرة.',
   fix_yes:'يوجد تحديث', fix_no:'لا يوجد تحديث معلن', ransom:'هجمات فدية', added:'مستغلة منذ', due:'المهلة', overdue:d=>`انتهت منذ ${d} يوم`, today:'المهلة اليوم', left:d=>`باقي ${d} يوم`,
   how_h:'كيف تعمل الخدمة', how_p:'ثلاث خطوات تتكرر كل يوم.',
-  s1_h:'الثغرات المستغلة الجديدة كل يوم', s1_p:'كل يوم يلتقط الموقع الثغرات التي بدأ المهاجمون يستغلونها.',
-  s2_h:'نضيف تفاصيل كل ثغرة', s2_p:'الإصدارات المتأثرة والآمنة، وحل الشركة والحل المؤقت، ودرجات الخطورة، وتنبيهات الهيئة الوطنية للأمن السيبراني.',
-  s3_h:'تحصل على الحل', s3_p:'إلى أي إصدار تحدّث، وماذا توصي الشركة، وماذا تفعل قبل التحديث.',
-  src_h:'مصادر عامة فقط', src_p:'كل ما في الموقع مأخوذ من هذه المصادر. لا توجد معلومة من عندنا بدون توضيح، ولا شيء يحتاج تسجيل دخول.',
-  src1:'الثغرات المستغلة فعلياً، والمهلة، والإجراء المطلوب', src2:'الوصف، والإصدارات المتأثرة والآمنة، وتوصيات الشركة', src3:'احتمال استغلال الثغرة خلال 30 يوماً', src4:'حالة الاستغلال وإمكانية الأتمتة والأثر التقني (SSVC)', src5:'التنبيهات الأمنية الصادرة للجهات في المملكة', src6:'الضوابط الأساسية للأمن السيبراني المرتبطة بكل خطوة',
-  foot_note:'ثغرة خدمة مفتوحة مبنية على بيانات عامة، وليست جهة رسمية. راجع نشرة الشركة المصنّعة قبل أي تغيير على الأنظمة.', gen:'آخر تحديث للبيانات',
+  
+  
+  
+  
+  
+  
   crumb:'آخر الثغرات', exploited:'مستغلة فعلياً', t_expl:'الاستغلال', t_expl_v:'مؤكد', t_expl_s:d=>`منذ ${d}`,
-  t_cvss:'درجة الخطورة CVSS', t_epss:'احتمال الاستغلال EPSS', t_epss_s:p=>`أعلى من ${p}% من جميع الثغرات`, t_due:'مهلة CISA', na:'غير متوفر', no_score:'لم تُنشر درجة',
+  t_cvss:'درجة الخطورة CVSS', t_epss:'احتمال الاستغلال EPSS', t_epss_s:p=>`أعلى من ${p}% من جميع الثغرات`, na:'غير متوفر', no_score:'لم تُنشر درجة',
   mit_h:'الحل وطريقة الحماية', mit_s:'الخطوات بالترتيب',
-  m_patch:'حدّث إلى الإصدار الآمن', m_patch_from:'', m_patch_sol:'الإصدارات الآمنة مذكورة في توصيات الشركة في الخطوة التالية.', m_patch_none:'لم يُعلن إصدار آمن حتى الآن. راجع نشرة الشركة في الأسفل.',
-  m_vendor:'توصيات الشركة المصنّعة', m_vendor_from:'', m_sol:'الحل', m_wk:'حل مؤقت', m_wk_none:'الشركة تؤكد أنه لا يوجد حل مؤقت. التحديث هو الحل الوحيد.',
+  m_patch:'حدّث إلى الإصدار الآمن', m_patch_sol:'الإصدارات الآمنة مذكورة في توصيات الشركة في الخطوة التالية.', m_patch_none:'لم يُعلن إصدار آمن حتى الآن. راجع نشرة الشركة في الأسفل.',
+  m_vendor:'توصيات الشركة المصنّعة', m_sol:'الحل', m_wk:'حل مؤقت', m_wk_none:'الشركة تؤكد أنه لا يوجد حل مؤقت. التحديث هو الحل الوحيد.',
   m_vendor_none:'الشركة لم تنشر حلاً أو حلاً مؤقتاً مكتوباً. راجع نشرتها الأمنية.',
   m_interim:'قبل التحديث', m_interim_from:'إرشادات عامة من موقع ثغرة حسب طريقة الهجوم، وليست من نص الشركة.',
   g_net:'امنع الوصول إلى الواجهة المتأثرة من الإنترنت، واجعلها متاحة من شبكة الإدارة أو عبر VPN فقط.',
@@ -98,19 +109,30 @@ ar: {
   g_local:'الهجوم يحتاج وصولاً إلى الجهاز نفسه. ابدأ بالأجهزة المشتركة والأجهزة المتاحة عبر الاتصال عن بعد.',
   g_adj:'الهجوم يحتاج وصولاً إلى نفس الشبكة. افصل الأجهزة المتأثرة عن شبكات المستخدمين.',
   g_hunt:'الثغرة تُستغل حالياً. راجع السجلات (Logs) بحثاً عن أي اختراق حصل قبل التحديث، فالتحديث لا يُخرج مهاجماً دخل مسبقاً.',
-  m_cisa:'التزم بالمهلة', m_cisa_from:'المصدر: الإجراء المطلوب في قائمة CISA KEV', m_cisa_due:d=>`تُلزم CISA الجهات الفيدرالية الأمريكية بمعالجة الثغرة قبل ${d}. اجعله الحد الأقصى لديك.`,
-  open_adv:'افتح نشرة الشركة', open_nvd:'صفحة NVD', open_cve:'سجل الثغرة',
+  
+  open_adv:'افتح نشرة الشركة', 
   aff_h:'الإصدارات المتأثرة', aff_p:'المنتج', aff_r:'الإصدار المتأثر', aff_f:'الإصدار الآمن', aff_none:'لا توجد بيانات إصدارات منشورة.',
-  facts_h:'معلومات الثغرة', k_vendor:'الشركة', k_product:'المنتج', k_pub:'تاريخ النشر', k_upd:'آخر تحديث للسجل', k_added:'تأكد الاستغلال', k_due:'المهلة', k_ransom:'استخدامها في الفدية', k_cna:'الجهة المسجِّلة', k_vector:'طريقة الهجوم',
+  facts_h:'معلومات الثغرة', k_vendor:'الشركة', k_product:'المنتج', k_pub:'تاريخ النشر', k_upd:'آخر تحديث للسجل', k_added:'تأكد الاستغلال', k_ransom:'استخدامها في الفدية', k_cna:'الجهة المسجِّلة', k_vector:'طريقة الهجوم',
   known:'مؤكد', unknown:'غير معروف', ssvc_h:'تقييم الاستغلال', ssvc_e:'الاستغلال', ssvc_a:'قابلة للأتمتة', ssvc_t:'الأثر التقني',
   cwe_h:'نوع الخلل', refs_h:'المراجع', prev:'→ الأحدث', next:'الأقدم ←', notfound:'هذه الثغرة غير موجودة في البيانات الحالية.', back:'العودة إلى القائمة',
   src_note:'النصوص التقنية معروضة بالإنجليزية كما نُشرت.',
-  nca_h:'الهيئة الوطنية للأمن السيبراني', nca_alert:'تنبيه الهيئة', nca_exact:'تنبيه صادر عن الهيئة لنفس نشرة الشركة', nca_vendor:'تنبيهات الهيئة عن منتجات نفس الشركة في نفس الفترة', nca_none:'لم نجد تنبيهاً من الهيئة مرتبطاً بهذه الثغرة في التنبيهات التي جمعناها.', nca_no:'رقم التنبيه', nca_open:'افتح التنبيه في موقع الهيئة', nca_chip:'تنبيه NCA',
+  nca_h:'الهيئة الوطنية للأمن السيبراني', nca_exact:'تنبيه صادر عن الهيئة لنفس نشرة الشركة', nca_none:'لم نجد تنبيهاً من الهيئة مرتبطاً بهذه الثغرة في التنبيهات التي جمعناها.', nca_no:'رقم التنبيه', nca_open:'افتح التنبيه في موقع الهيئة', nca_chip:'تنبيه NCA',
   ecc_h:'الضوابط المرتبطة (ECC)', ecc_from:'ربط من موقع ثغرة بين خطوات الحل والضوابط الأساسية للأمن السيبراني. ليس تصنيفاً رسمياً من الهيئة.',
   by:'من إعداد', by_name:'محمد الحارثي', ex_h:'كود استغلال منشور', ex_from:'كود استغلال هذه الثغرة منشور للعامة، فتوقّع محاولات أكثر من المهاجمين.', ex_chip:'كود استغلال منشور', gh_h:'الإصدارات الآمنة للمكتبات',
-  nav_all:'كل الثغرات', nav_my:'منتجاتي', nav_stats:'الإحصائيات', loading:'جارٍ التحميل…', home_all:'ابحث في المستودع الكامل ←', src7:'مستودع الثغرات الكامل، والمنتجات ودرجات الخطورة',
+  title_home:'ثغرة · الثغرات المستغلة وطريقة الحماية منها', meta_desc:'الثغرات المستغلة مع الإصدار الآمن، وما تفعله قبل التحديث، وتنبيهات الهيئة الوطنية للأمن السيبراني، وتقرير جاهز للإدارة.',
+  err_net:'تعذّر تحميل تفاصيل الثغرة الآن. تأكد من الاتصال وحاول مرة ثانية.', retry:'حاول مرة ثانية', csv:'تصدير CSV', 
+  ab_h:'عن موقع ثغرة', ab_p:'ما هو الموقع، وما الدقيق فيه وما التقديري.',
+  ab1_h:'ما هو', ab1:'ثغرة مشروع شخصي من إعداد محمد الحارثي. يجمع في صفحة واحدة ما يحتاجه فريق الأمن عن الثغرة: هل تُستغل، وما الإصدار الآمن، وماذا تفعل قبل التحديث، وماذا تقول للإدارة.',
+  ab2_h:'ما هو دقيق', ab2:'الوصف والإصدارات المتأثرة والآمنة ودرجات الخطورة وحلول الشركات معروضة كما نُشرت في السجل الرسمي لكل ثغرة وفي نشرة الشركة المصنّعة.',
+  ab3_h:'ما هو تقديري', ab3d:'خطوات «قبل التحديث» إرشادات عامة حسب طريقة الهجوم، وليست من نص الشركة.',
+  ab4_h:'قبل أي تغيير', ab4:'اقرأ نشرة الشركة وجرّب التحديث أولاً. الموقع يساعدك تقرر أسرع، ولا يغني عن الشركة المصنّعة ولا عن إجراءات التغيير عندك.',
+  ab5_h:'بياناتك', ab5:'لا يوجد حساب ولا تتبع. قائمة منتجاتك واسم الجهة في التقرير محفوظان في متصفحك فقط.',
+  ab6_h:'للتواصل', ab6:'وجدت خطأ أو عندك فكرة؟ راسلني على لينكدإن.',
+  nav_about:'عن الموقع', rss:'RSS', s1_h:'الثغرات المستغلة الجديدة كل يوم', s1_p:'كل يوم يلتقط الموقع الثغرات التي بدأ المهاجمون يستغلونها.', s2_h:'نضيف تفاصيل كل ثغرة', s2_p:'الإصدارات المتأثرة والآمنة، وحل الشركة والحل المؤقت، ودرجات الخطورة، وتنبيهات الهيئة الوطنية للأمن السيبراني.', s3_h:'تحصل على الحل', s3_p:'إلى أي إصدار تحدّث، وماذا توصي الشركة، وماذا تفعل قبل التحديث.',
+  f_kev:'مستغلة في هجمات', f_ex:'لها كود استغلال منشور',
+  nav_all:'كل الثغرات', nav_my:'منتجاتي', nav_stats:'الإحصائيات', loading:'جارٍ التحميل…', home_all:'ابحث في المستودع الكامل ←', 
   all_h:'كل الثغرات', all_p:'كل الثغرات المنشورة، مع البحث.', all_sub:(n,d)=>`${n} ثغرة، آخر تحديث ${d}. افتح أي ثغرة لعرض تفاصيلها وحلها.`, all_years:'كل السنوات', all_months:'كل الشهور', all_kev:'المستغلة فقط', all_need_q:'اكتب 3 أحرف على الأقل ثم اضغط بحث للبحث في كل السنوات.', all_prog:(a,b,n)=>`جارٍ البحث: ${a} من ${b} شهر · ${n} نتيجة`, all_none:'فهرس المستودع لم يُبنَ بعد. شغّل: python tools/build_index.py', all_ph:'ابحث برقم الثغرة أو الشركة أو المنتج أو كلمة', sev_all:'كل درجات الخطورة',
-  not_kev:'لا يوجد استغلال معروف', t_notkev_v:'غير مدرجة', t_notkev_s:'لم يُسجَّل استغلال حتى الآن', t_pub:'تاريخ النشر', live_note:'بيانات محمّلة مباشرة من سجل الثغرة.',
+  not_kev:'لا يوجد استغلال معروف', t_notkev_v:'غير مدرجة', t_notkev_s:'لم يُسجَّل استغلال حتى الآن', t_pub:'تاريخ النشر', 
   prio:{now:'فوراً', week:'هذا الأسبوع', month:'خلال 30 يوماً', plan:'ضمن الصيانة الدورية'}, prio_from:'الأولوية قاعدة ثابتة من موقع ثغرة: الثغرة المستغلة أو التي احتمال استغلالها (EPSS) 50% أو أكثر = فوراً. درجة CVSS 9 أو أكثر، أو EPSS 10% أو أكثر، أو هجوم عن بعد بدون تسجيل دخول = هذا الأسبوع. درجة CVSS 7 أو أكثر = خلال 30 يوماً.',
   imp_h:'التأثير المتوقع المبدئي عند تطبيق التحديث', imp_from:'التأثير المتوقع المبدئي تقدير أولي من موقع ثغرة حسب نوع المنتج، وليس من نص الشركة. تأكد منه في نشرة الشركة المصنّعة قبل تحديد الموعد.', imp_restart:'إعادة التشغيل', imp_down:'مدة التوقف', imp_win:'الوقت المقترح', imp_vendor:'نص الشركة عن هذه الثغرة يذكر إعادة تشغيل.',
   imp:{net:['إعادة تشغيل الجهاز في أغلب تحديثات النظام (Firmware)','من 10 إلى 30 دقيقة لكل جهاز تقريباً. وقريب من الصفر إذا كان الجهاز ضمن زوج HA ويُحدَّث كل جهاز لوحده','خارج وقت الدوام، ضمن نافذة تغيير معتمدة'],
@@ -121,12 +143,12 @@ ar: {
     lib:['لا تحتاج إعادة تشغيل بنفسها. الأنظمة التي تستخدمها تحتاج إعادة بناء ونشر','يعتمد على طريقة النشر في كل نظام','مع الإصدار القادم، أو إصدار طارئ إذا كانت الثغرة مستغلة'],
     unknown:['لا يمكن تحديده من نوع المنتج','راجع نشرة الشركة المصنّعة','اتفق على نافذة التغيير بعد قراءة النشرة']},
   rep_btn:'تقرير للإدارة',
-  my_h:'منتجاتي', my_p:'اختر المنتجات الموجودة عندك، لتظهر لك الثغرات التي تخصها فقط، مع تقرير جاهز تعرضه على الإدارة. قائمتك تبقى محفوظة في متصفحك فقط.', my_pick:'اختر منتجاتك', my_ph:'اكتب اسم الشركة أو المنتج بالإنجليزية، مثل fortinet أو exchange', my_sel:'منتجاتك', my_none_sel:'لم تختر شيئاً بعد.', my_allof:v=>`كل منتجات ${v}`, my_allp:'كل المنتجات', my_period:'الفترة', my_p3:'المنشورة خلال آخر 3 أشهر', my_p12:'المنشورة خلال آخر 12 شهراً', my_p24:'المنشورة خلال آخر 24 شهراً', my_tot:'ثغرات تخص منتجاتك', my_kev:'مستغلة فعلياً', my_crit:'حرجة', my_high:'عالية', my_empty:'لا توجد ثغرات لمنتجاتك في هذه الفترة.', my_start:'أضف منتجاً واحداً على الأقل لعرض ثغراته.', my_clear:'حذف الكل', my_vendors:'الشركات', my_products:'المنتجات', my_nores:'لا توجد شركة أو منتج بهذا الاسم.',
-  rep_h:'تقرير معالجة الثغرات', rep_scope_my:(p,m)=>`النطاق: ${p}. الثغرات المنشورة خلال آخر ${m} شهراً.`, rep_scope_one:'النطاق: ثغرة واحدة.', rep_date:'تاريخ التقرير', rep_for:'مُعدّ لـ', rep_org_ph:'اسم الجهة أو الإدارة', rep_print:'طباعة أو حفظ PDF', rep_back:'→ رجوع',
+  my_h:'منتجاتي', my_p:'اختر المنتجات الموجودة عندك، لتظهر لك الثغرات التي تخصها فقط، مع تقرير جاهز تعرضه على الإدارة. قائمتك تبقى محفوظة في متصفحك فقط.', my_pick:'اختر منتجاتك', my_ph:'اكتب اسم الشركة أو المنتج بالإنجليزية، مثل fortinet أو exchange', my_sel:'منتجاتك', my_none_sel:'لم تختر شيئاً بعد.', my_allof:v=>`كل منتجات ${v}`, my_allp:'كل المنتجات', my_period:'الفترة', my_p12:'المنشورة خلال آخر 12 شهراً', my_p24:'المنشورة خلال آخر 24 شهراً', my_tot:'ثغرات تخص منتجاتك', my_kev:'مستغلة فعلياً', my_crit:'حرجة', my_high:'عالية', my_empty:'لا توجد ثغرات لمنتجاتك في هذه الفترة.', my_start:'أضف منتجاً واحداً على الأقل لعرض ثغراته.', my_clear:'حذف الكل', my_vendors:'الشركات', my_products:'المنتجات', my_nores:'لا توجد شركة أو منتج بهذا الاسم.',
+  rep_h:'تقرير معالجة الثغرات', rep_scope_my:(p,m)=>`النطاق: ${p}. الثغرات المنشورة خلال آخر ${m} شهراً.`, rep_scope_all:p=>`النطاق: ${p}. كل الثغرات المنشورة.`, my_pall:'كل السنوات', my_p60:'المنشورة خلال آخر 5 سنوات', rep_scope_one:'النطاق: ثغرة واحدة.', rep_date:'تاريخ التقرير', rep_for:'مُعدّ لـ', rep_org_ph:'اسم الجهة أو الإدارة', rep_print:'طباعة أو حفظ PDF', rep_back:'→ رجوع',
   rep_t_total:'عدد البنود في التقرير', rep_t_now:'فوراً', rep_t_week:'هذا الأسبوع', rep_t_restart:'تحتاج إعادة تشغيل أو توقف', rep_sum:'ملخص للإدارة',
   rep_s1:(n,k)=>`عدد الثغرات التي تخص المنتجات في النطاق: ${n}. منها ${k} يستغلها المهاجمون حالياً.`, rep_s2:(a,b)=>`${a} تحتاج إجراءً فورياً، و${b} خلال أسبوع.`, rep_s3:n=>`${n} من التحديثات يُتوقع أن تحتاج إعادة تشغيل أو توقفاً قصيراً، لذلك تحتاج نافذة صيانة معتمدة.`, rep_s4:'القرار المطلوب: اعتماد نوافذ الصيانة في الجدول، وتحديد مسؤول عن كل بند.', rep_top:(a,b)=>`التقرير يعرض أعلى ${a} بنداً في الأولوية من أصل ${b}.`,
-  rep_c_cve:'الثغرة والمنتج', rep_c_sev:'الخطورة', rep_c_prio:'الأولوية', rep_c_act:'الإجراء المطلوب', rep_c_imp:'التأثير المتوقع المبدئي', rep_upd:'التحديث إلى', rep_adv:'اتبع نشرة الشركة المصنّعة', rep_due:'مهلة CISA', rep_notes:'كيف تقرأ هذا التقرير', rep_n3:'المصادر: NVD و CVE.org و CISA KEV و FIRST EPSS. من إعداد موقع ثغرة، وهو خدمة مفتوحة. هذا التقرير ليس وثيقة رسمية.', rep_empty:'لا يوجد ما يُعرض. أضف منتجاتك في صفحة منتجاتي أولاً.', rep_building:(a,b)=>`جارٍ إعداد التقرير · ${a} من ${b}`, rep_interim:'قبل تطبيق التحديث',
-  sx_h:'الإحصائيات', sx_p:'أرقام من كل الثغرات المنشورة.', sx_names:'الأسماء كما هي مسجلة في NVD.', sx_prod:'أكثر المنتجات ثغرات', sx_vend:'أكثر الشركات ثغرات', sx_year:'الثغرات المنشورة في كل سنة', sx_kvend:'أكثر الشركات في الثغرات المستغلة', sx_kprod:'أكثر المنتجات في الثغرات المستغلة', sx_t_total:'ثغرة في المستودع', sx_t_kev:'مستغلة فعلياً', sx_t_this:y=>`منشورة في ${y}`,
+  rep_c_cve:'الثغرة والمنتج', rep_c_sev:'الخطورة', rep_c_prio:'الأولوية', rep_c_act:'الإجراء المطلوب', rep_c_imp:'التأثير المتوقع المبدئي', rep_upd:'التحديث إلى', rep_adv:'اتبع نشرة الشركة المصنّعة', rep_notes:'كيف تقرأ هذا التقرير', rep_empty:'لا يوجد ما يُعرض. أضف منتجاتك في صفحة منتجاتي أولاً.', rep_building:(a,b)=>`جارٍ إعداد التقرير · ${a} من ${b}`, rep_interim:'قبل تطبيق التحديث',
+  sx_h:'الإحصائيات', sx_p:'أرقام من كل الثغرات المنشورة.', sx_prod:'أكثر المنتجات ثغرات', sx_vend:'أكثر الشركات ثغرات', sx_year:'الثغرات المنشورة في كل سنة', sx_kvend:'أكثر الشركات في الثغرات المستغلة', sx_kprod:'أكثر المنتجات في الثغرات المستغلة', sx_t_total:'ثغرة في المستودع', sx_t_kev:'مستغلة فعلياً', sx_t_this:y=>`منشورة في ${y}`,
   sev:{CRITICAL:'حرجة',HIGH:'عالية',MEDIUM:'متوسطة',LOW:'منخفضة'},
 }};
 
@@ -135,8 +157,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SEV = {CRITICAL:'var(--crit)', HIGH:'var(--high)', MEDIUM:'var(--med)', LOW:'var(--low)'};
-const S = {lang: localStorage.getItem('thaghra.lang') || 'en', filter:'all', q:'', sort:'new', shown:12, data:null, live:{}, extra:{}, brief:[], kev:null,
-  all:{y:null, m:null, q:'', sev:'all', kev:false, shown:50}, my:(() => { try { return JSON.parse(localStorage.getItem('thaghra.my') || '[]'); } catch (e) { return []; } })(), mySet:new Set(), myN:12, myShown:50};
+const S = {lang: localStorage.getItem('thaghra.lang') || 'en', filter:'all', q:'', sort:'new', shown:12, data:null, live:{}, fail:{}, extra:{}, brief:[], exSet:new Set(), kev:null,
+  all:{y:null, m:null, q:'', sev:'all', kev:false, shown:50}, my:(() => { try { return JSON.parse(localStorage.getItem('thaghra.my') || '[]'); } catch (e) { return []; } })(), mySet:new Set(), myN:0, myShown:50};
 const t = k => T[S.lang][k];
 const fmtDate = d => { if (!d) return t('na'); const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}); };
 const daysTo = d => { if (!d) return null; const now = new Date(); const a = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()); return Math.round((Date.parse(d + 'T00:00:00Z') - a) / 864e5); };
@@ -149,24 +171,27 @@ const vec = it => (it.cvss && it.cvss.vector) || '';
 const has = (it, re) => re.test(vec(it));
 const FILTERS = {
   all: () => true,
+  kev: it => !!it.kev,
+  ex: it => S.exSet.has(it.id),
   critical: it => it.cvss && it.cvss.severity === 'CRITICAL',
   noauth: it => has(it, /AV:N/) && has(it, /PR:N/),
   fix: hasFix,
   nca: it => (it.nca || []).length > 0,
 };
 const ICON = {
-  all:'<path d="M4 6h16M4 12h16M4 18h16"/>', critical:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  all:'<path d="M4 6h16M4 12h16M4 18h16"/>', kev:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>', ex:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/>', critical:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
   due:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', noauth:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7-2.6"/>',
   fix:'<path d="M5 12l5 5 9-10"/>', nca:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
 };
 const svg = (p, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
+const when = it => (it.kev ? it.kev.added : it.published) || '';
 function items() {
   const q = S.q.trim().toLowerCase();
   let a = S.data.items.concat(S.brief).filter(FILTERS[S.filter]);
   if (q) a = a.filter(it => [it.id, it.vendor, it.product, title(it), it.name].join(' ').toLowerCase().includes(q));
   const by = {
-    new: (x, y) => y.kev.added.localeCompare(x.kev.added),
+    new: (x, y) => when(y).localeCompare(when(x)),
     cvss: (x, y) => ((y.cvss && y.cvss.score) || 0) - ((x.cvss && x.cvss.score) || 0),
     epss: (x, y) => ((y.epss && y.epss.score) || 0) - ((x.epss && x.epss.score) || 0),
     due: (x, y) => (x.kev.due || '9').localeCompare(y.kev.due || '9'),
@@ -176,17 +201,18 @@ function items() {
 
 function card(it, i) {
   const sv = it.cvss ? it.cvss.severity : '';
-  const n = daysTo(it.kev.due);
   return `<a class="card" href="#/cve/${esc(it.id)}" style="--i:${Math.min(i, 12)};${sv ? `--sev:${SEV[sv]}` : ''}">
     <div>
       <div class="l1"><span class="cid">${esc(it.id)}</span>${sv ? `<span class="chip sev">${esc(t('sev')[sv])}</span>` : ''}<span class="chip">${esc(it.vendor)}</span></div>
       <h3 class="src">${esc(title(it))}</h3>
       <p class="src">${esc(it.summary || it.description)}</p>
       <div class="meta">
-        <span class="chip ${hasFix(it) ? 'ok' : ''}">${hasFix(it) ? svg(ICON.fix, 13) + esc(t('fix_yes')) : esc(t('fix_no'))}</span>
-        ${it.kev.ransomware === 'Known' ? `<span class="chip dark">${esc(t('ransom'))}</span>` : ''}
+        ${it.kev ? `<span class="chip red">${esc(t('exploited'))}</span>` : ''}
+        ${S.exSet.has(it.id) ? `<span class="chip dark">${esc(t('ex_chip'))}</span>` : ''}
+        ${it.kev ? `<span class="chip ${hasFix(it) ? 'ok' : ''}">${hasFix(it) ? svg(ICON.fix, 13) + esc(t('fix_yes')) : esc(t('fix_no'))}</span>` : ''}
+        ${it.kev && it.kev.ransomware === 'Known' ? `<span class="chip dark">${esc(t('ransom'))}</span>` : ''}
         ${(it.nca || []).length ? `<span class="chip nca">${esc(t('nca_chip'))}</span>` : ''}
-        <span class="chip">${esc(t('added'))} ${esc(fmtDate(it.kev.added))}</span>
+        <span class="chip">${it.kev ? esc(t('added')) + ' ' : ''}${esc(fmtDate(when(it)))}</span>
       </div>
     </div>
     <div class="side">
@@ -273,6 +299,7 @@ function guidance(it) {
 
 function detail(id) {
   const all = S.data.items, i = all.findIndex(x => x.id === id), it = findItem(id);
+  if (!it && S.fail[id]) return `<section class="detail"><div class="wrap"><div class="empty">${esc(t('err_net'))}<div class="more"><button class="btn" type="button" data-retry="${esc(id)}">${esc(t('retry'))}</button></div></div></div></section>`;
   if (!it && S.live[id] !== false) return `<section class="detail"><div class="wrap">${empty(t('loading'))}</div></section>`;
   if (!it) return `<section class="detail"><div class="wrap"><div class="empty">${esc(t('notfound'))}<div class="more"><a class="btn" href="#/">${esc(t('back'))}</a></div></div></div></section>`;
   const sv = it.cvss ? it.cvss.severity : '', sevc = sv ? SEV[sv] : 'var(--ink)';
@@ -396,14 +423,14 @@ function buildItem(id, rec, kevMap, alerts, ep) {
   return it;
 }
 async function ensureItem(id) {
-  if (findItem(id) || S.live[id] === false) return;
+  if (findItem(id) || S.live[id] === false || S.fail[id]) return;
   try {
     const [rec, kev, alerts, ep] = await Promise.all([
-      fetch('https://cveawg.mitre.org/api/cve/' + encodeURIComponent(id)).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('https://cveawg.mitre.org/api/cve/' + encodeURIComponent(id)).then(r => r.ok ? r.json() : r.status === 404 ? false : null).catch(() => null),
       loadKev(), loadNca(),
       fetch('https://api.first.org/data/v1/epss?cve=' + encodeURIComponent(id)).then(r => r.ok ? r.json() : null).catch(() => null)]);
-    S.live[id] = rec && rec.containers ? buildItem(id, rec, kev, alerts, ep) : false;
-  } catch (err) { S.live[id] = false; }
+    if (rec === null) S.fail[id] = true; else S.live[id] = rec && rec.containers ? buildItem(id, rec, kev, alerts, ep) : false;
+  } catch (err) { S.fail[id] = true; }
 }
 function rowItem(r) {
   const k = (S.kev || {})[r[0]], p = (r[4] || '').split('|')[0] || ':';
@@ -453,6 +480,12 @@ async function extras(id) {
   const chips = $('.d-chips'); if (links.length && chips && !$('.exchip', chips)) chips.insertAdjacentHTML('beforeend', `<span class="chip dark exchip">${esc(t('ex_chip'))}</span>`);
 }
 
+function csvDown(name, rows) {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const out = [['CVE', 'CVSS', 'Severity', 'Published', 'Product', 'Exploited', 'Summary'].join(',')].concat(rows.map(r => [r[0], r[1] ?? '', sevOf(r[1]) || '', r[2], nice((r[4] || '').split('|')[0]), S.kev && S.kev[r[0]] ? 'yes' : 'no', q(r[3])].map((v, i) => i === 6 ? v : q(v)).join(',')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.join('\r\n')], {type: 'text/csv;charset=utf-8'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 /* All CVEs */
 function rrow(r, mine) {
   const sv = sevOf(r[1]), k = S.kev && S.kev[r[0]], ps = r[4] ? r[4].split('|') : [];
@@ -469,7 +502,7 @@ function allView() {
   <div class="tools"><select id="ay" aria-label="Year"></select><select id="am" aria-label="Month"></select>
     <select id="asev" aria-label="Severity">${['all', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map(k => `<option value="${k}" ${A.sev === k ? 'selected' : ''}>${esc(k === 'all' ? t('sev_all') : t('sev')[k])}</option>`).join('')}</select>
     <label class="ck"><input type="checkbox" id="akev" ${A.kev ? 'checked' : ''}> ${esc(t('all_kev'))}</label></div>
-  <div class="list-h"><span id="acount"></span></div>
+  <div class="list-h"><span id="acount"></span><button class="btn ghost sm" id="acsv" type="button">${esc(t('csv'))}</button></div>
   <div id="alist">${empty(t('loading'))}</div>
   </div></section>`;
 }
@@ -511,15 +544,20 @@ const saveMy = () => localStorage.setItem('thaghra.my', JSON.stringify(S.my));
 const myHit = r => { if (!r[4]) return false; for (const vp of r[4].split('|')) if (S.mySet.has(vp) || S.mySet.has(vp.split(':')[0] + ':*')) return true; return false; };
 const rank = r => ((S.kev || {})[r[0]] ? 0 : r[1] >= 9 ? 1 : r[1] >= 7 ? 2 : 3);
 async function myRows() {
-  const [meta] = await Promise.all([loadMeta(), loadKev()]);
+  const [list] = await Promise.all([load('vendors', 'data/vendors.json'), loadKev()]);
   S.mySet = new Set(S.my);
-  if (!meta || !S.my.length) return [];
-  const need = [];
-  for (const y of meta.years.slice().sort((a, b) => b.year - a.year)) for (const m of Object.keys(y.months).sort().reverse()) if (need.length < S.myN) need.push([y.year, m]);
-  const parts = await Promise.all(need.map(n => loadMonth(n[0], n[1])));
-  const rows = [];
-  for (const p of parts) for (const r of p) if (myHit(r)) rows.push(r);
-  return rows.sort((a, b) => rank(a) - rank(b) || (b[1] || 0) - (a[1] || 0) || b[2].localeCompare(a[2]));
+  if (!list || !S.my.length) return [];
+  const vs = [...new Set(S.my.map(x => x.split(':')[0]))], parts = await Promise.all(vs.map(v => { const n = list.findIndex(x => x[0] === v); return n < 0 ? [] : load('v' + n, 'data/v/' + n + '.json').then(r => r || []); }));
+  let cut = '';
+  if (S.myN) { const d = new Date(); d.setMonth(d.getMonth() - S.myN); cut = d.toISOString().slice(0, 10); }
+  const seen = new Set(), rows = [];
+  vs.forEach((v, k) => { for (const r of parts[k]) {
+    if (r[2] < cut || seen.has(r[0])) continue;
+    const hit = S.mySet.has(v + ':*') ? r[3].split('|')[0] : r[3].split('|').find(p => S.mySet.has(v + ':' + p));
+    if (hit === undefined) continue;
+    seen.add(r[0]); rows.push([r[0], r[1], r[2], '', v + ':' + hit]);
+  } });
+  return rows.sort((a, b) => rank(a) - rank(b) || b[2].localeCompare(a[2]) || (b[1] || 0) - (a[1] || 0));
 }
 function myView() {
   return `<section class="detail"><div class="wrap">
@@ -528,7 +566,8 @@ function myView() {
     <div><input id="vq" class="inp" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t('my_ph'))}" aria-label="${esc(t('my_ph'))}"><div id="vres" class="pick"></div></div>
     <div><div class="from" style="margin:0 0 8px">${esc(t('my_sel'))}</div><div id="vsel" class="pick"></div></div>
   </div></div>
-  <div class="tools"><select id="myn" aria-label="${esc(t('my_period'))}">${[[3, 'my_p3'], [12, 'my_p12'], [24, 'my_p24']].map(x => `<option value="${x[0]}" ${S.myN === x[0] ? 'selected' : ''}>${esc(t(x[1]))}</option>`).join('')}</select>
+  <div class="tools"><select id="myn" aria-label="${esc(t('my_period'))}">${[[0, 'my_pall'], [12, 'my_p12'], [24, 'my_p24'], [60, 'my_p60']].map(x => `<option value="${x[0]}" ${S.myN === x[0] ? 'selected' : ''}>${esc(t(x[1]))}</option>`).join('')}</select>
+    <button class="btn ghost" id="mycsv" type="button">${esc(t('csv'))}</button>
     <a class="btn" id="myrep" href="#/report">${svg('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>', 16)}${esc(t('rep_btn'))}</a></div>
   <div id="mysum"></div><div id="mylist">${empty(t('loading'))}</div>
   </div></section>`;
@@ -591,7 +630,7 @@ async function reportRun(id) {
   list.sort((a, b) => ord[priority(a)] - ord[priority(b)] || ((b.cvss && b.cvss.score) || 0) - ((a.cvss && a.cvss.score) || 0));
   const c = k => list.filter(x => priority(x) === k).length, kev = list.filter(x => x.kev).length, out = list.filter(x => impact(x).outage).length;
   const today = new Date().toISOString().slice(0, 10), ar = S.lang === 'ar';
-  const scope = id ? t('rep_scope_one') : t('rep_scope_my')(S.my.map(nice).join(', '), S.myN);
+  const scope = id ? t('rep_scope_one') : (S.myN ? t('rep_scope_my') : t('rep_scope_all'))(S.my.map(nice).join(', '), S.myN);
   const act = it => (it.fixed.length ? `<b>${esc(t('rep_upd'))}:</b> <span class="mono">${esc(it.fixed.slice(0, 4).join(' · '))}${it.fixed.length > 4 ? ' …' : ''}</span>` : `<b>${esc(t('rep_adv'))}</b>`)
     + (it.vendor_advisories[0] ? `<br><a class="lnk" href="${safeUrl(it.vendor_advisories[0])}" target="_blank" rel="noopener noreferrer">${esc(normUrl(it.vendor_advisories[0]).split('/')[0])} ↗</a>` : '');
   const imp = it => { const m = impact(it), x = t('imp')[m.kind]; return `<b>${esc(x[0])}</b><br>${esc(x[1])}<br><span class="mut">${esc(t('imp_win'))}: ${esc(x[2])}</span>${m.said ? `<br><span class="said">${esc(t('imp_vendor'))}</span>` : ''}`; };
@@ -610,6 +649,17 @@ async function reportRun(id) {
   <ul class="rsum small"><li>${esc(t('prio_from'))}</li><li>${esc(t('imp_from'))}</li></ul>`;
 }
 
+/* About */
+function aboutView() {
+  const sec = (h, body) => `<div class="panel"><h2>${esc(t(h))}</h2><div class="body">${body}</div></div>`, p = k => `<p class="abp">${esc(t(k))}</p>`;
+  return `<section class="detail"><div class="wrap" style="max-width:860px"><div class="sec-h"><h2>${esc(t('ab_h'))}</h2><p>${esc(t('ab_p'))}</p></div>
+  ${sec('ab1_h', p('ab1'))}${sec('ab2_h', p('ab2'))}
+  ${sec('ab3_h', `<ul class="rsum"><li>${esc(t('prio_from'))}</li><li>${esc(t('imp_from'))}</li><li>${esc(t('ab3d'))}</li><li>${esc(t('ecc_from'))}</li></ul>`)}
+  ${sec('ab4_h', p('ab4'))}${sec('ab5_h', p('ab5'))}
+  ${sec('ab6_h', p('ab6') + `<a class="btn" style="margin-top:14px" href="https://www.linkedin.com/in/mohammed-t-alharthi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`)}
+  </div></section>`;
+}
+
 /* Statistics */
 function statsView() {
   return `<section class="detail"><div class="wrap"><div class="sec-h"><h2>${esc(t('sx_h'))}</h2><p>${esc(t('sx_p'))}</p></div><div id="sbody">${empty(t('loading'))}</div></div></section>`;
@@ -625,7 +675,7 @@ async function statsRun() {
   const years = st.years.slice().sort((a, b) => a.year - b.year), ymax = Math.max(...years.map(y => y.count)), last = years[years.length - 1];
   const panel = (h, body, note) => `<div class="panel"><h2>${esc(h)}</h2><div class="body">${note ? `<div class="from" style="margin-bottom:12px">${esc(note)}</div>` : ''}${body}</div></div>`;
   $('#sbody').innerHTML = `
-  <div class="triage" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><small>${esc(t('sx_t_total'))}</small><b>${num(st.total)}</b></div><div class="tile" style="--sev:var(--red2)"><small>${esc(t('sx_t_kev'))}</small><b>${num(Object.keys(kev).length)}</b></div><div class="tile"><small>${esc(t('sx_t_this')(last.year))}</small><b>${num(last.count)}</b></div></div>
+  <div class="triage t3"><div class="tile"><small>${esc(t('sx_t_total'))}</small><b>${num(st.total)}</b></div><div class="tile" style="--sev:var(--red2)"><small>${esc(t('sx_t_kev'))}</small><b>${num(Object.keys(kev).length)}</b></div><div class="tile"><small>${esc(t('sx_t_this')(last.year))}</small><b>${num(last.count)}</b></div></div>
   ${panel(t('sx_year'), `<div class="yrs">${years.map(y => `<div class="yr" title="${y.year}: ${num(y.count)}"><em>${y.count >= 1000 ? Math.round(y.count / 1000) + 'k' : y.count}</em><i style="height:${Math.max(2, y.count / ymax * 100).toFixed(1)}%"></i><span>${String(y.year).slice(2)}</span></div>`).join('')}</div>`)}
   <div class="sgrid">
     ${panel(t('sx_prod'), hbars(st.products.slice(0, 20).map(x => [nice(x[0]), x[1]])))}
@@ -650,6 +700,7 @@ function chrome() {
   const d = S.data, first = d.items[0];
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  const md = $('meta[name=description]'); if (md) md.content = t('meta_desc');
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
 }
 
@@ -657,18 +708,18 @@ function route() {
   const h = location.hash.replace(/^#\/?/, ''); let m;
   if ((m = h.match(/^cve\/(CVE-\d{4}-\d+)$/i))) return {v: 'cve', id: m[1].toUpperCase()};
   if ((m = h.match(/^report(?:\/(CVE-\d{4}-\d+))?$/i))) return {v: 'report', id: m[1] ? m[1].toUpperCase() : ''};
-  return ['all', 'my', 'stats'].includes(h) ? {v: h} : {v: 'home', go: h};
+  return ['all', 'my', 'stats', 'about'].includes(h) ? {v: h} : {v: 'home', go: h};
 }
-const VIEWS = {cve: r => detail(r.id), all: allView, my: myView, stats: statsView, report: r => reportView(r.id), home};
-const AFTER = {all: allRun, my: myRun, stats: statsRun, report: r => reportRun(r.id), cve: r => { if (findItem(r.id)) extras(r.id); if (!findItem(r.id) && S.live[r.id] !== false) ensureItem(r.id).then(() => { const now = route(); if (now.v === 'cve' && now.id === r.id) render(true); }); }};
-const TITLES = {all: 'nav_all', my: 'nav_my', stats: 'nav_stats', report: 'rep_h'};
+const VIEWS = {about: aboutView, cve: r => detail(r.id), all: allView, my: myView, stats: statsView, report: r => reportView(r.id), home};
+const AFTER = {all: allRun, my: myRun, stats: statsRun, report: r => reportRun(r.id), cve: r => { if (findItem(r.id)) extras(r.id); if (!findItem(r.id) && S.live[r.id] !== false && !S.fail[r.id]) ensureItem(r.id).then(() => { const now = route(); if (now.v === 'cve' && now.id === r.id) render(true); }); }};
+const TITLES = {about: 'ab_h', all: 'nav_all', my: 'nav_my', stats: 'nav_stats', report: 'rep_h'};
 let lastView = '';
 function render(keepScroll) {
   const r = route(), app = $('#app');
   const paint = () => {
     chrome();
     app.innerHTML = VIEWS[r.v](r);
-    document.title = r.v === 'cve' ? `${r.id} · Thaghra` : TITLES[r.v] ? `${t(TITLES[r.v])} · Thaghra` : 'Thaghra · New exploited CVEs and how to mitigate them';
+    document.title = r.v === 'cve' ? `${r.id} · Thaghra` : TITLES[r.v] ? `${t(TITLES[r.v])} · Thaghra` : t('title_home');
     $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + (r.v === 'home' ? '' : r.v)));
     if (AFTER[r.v]) AFTER[r.v](r);
     watch = $$('[data-rv],[data-count]', app); scan(); setTimeout(scan, 150);
@@ -695,6 +746,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('#amore')) { S.all.shown += 50; allPaint(); return; }
   if (e.target.closest('#mymore')) { S.myShown += 50; myRun(); return; }
   if (e.target.closest('#print')) { window.print(); return; }
+  const rt = e.target.closest('[data-retry]');
+  if (rt) { delete S.fail[rt.dataset.retry]; render(true); return; }
+  if (e.target.closest('#mycsv')) { csvDown('thaghra-my-products.csv', S.myRowsCache || []); return; }
+  if (e.target.closest('#acsv')) { csvDown('thaghra-cves.csv', (S.all.rows || []).slice(0, 5000)); return; }
   const pv = e.target.closest('[data-v]');
   if (pv) { vendorOpen(pv.dataset.v); return; }
   const add = e.target.closest('[data-add]');
@@ -734,11 +789,18 @@ addEventListener('hashchange', () => render(false));
 
 fetch('data/cves.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   S.data = d; render(false);
+  const cap = x => x.replace(/_/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
+  const paintList = () => { if (route().v === 'home' && $('#list')) { refreshList(); $$('.tab').forEach(b => { const n = $('.n', b); if (n) n.textContent = num(d.items.concat(S.brief).filter(FILTERS[b.dataset.f]).length); }); } };
   fetch('data/kevlist.json').then(r => r.ok ? r.json() : []).then(l => {
     const have = new Set(d.items.map(x => x.id));
-    S.brief = l.filter(x => !have.has(x.id));
-    if (route().v === 'home' && $('#list')) { refreshList(); $$('.tab').forEach(b => { const n = $('.n', b); if (n) n.textContent = num(d.items.concat(S.brief).filter(FILTERS[b.dataset.f]).length); }); }
+    S.brief = l.filter(x => !have.has(x.id)); paintList();
+    return fetch('data/exlist.json').then(r => r.ok ? r.json() : []);
+  }).then(rows => {
+    const have = new Set(d.items.concat(S.brief).map(x => x.id));
+    S.exSet = new Set(rows.map(r => r[0]));
+    S.brief = S.brief.concat(rows.filter(r => !have.has(r[0])).map(r => { const [v, pr = ''] = (r[4].split('|')[0] || '').split(':'); return {id: r[0], vendor: cap(v), product: cap(pr), name: '', title: v ? cap(nice(v + ':' + pr)) : '', summary: r[3], published: r[2], cvss: r[1] != null ? {score: r[1], severity: sevOf(r[1]), vector: ''} : null, epss: null, kev: null, fixed: [], solutions: [], nca: [], brief: true}; }));
+    paintList();
   }).catch(() => {});
 })
-  .catch(() => { $('#app').innerHTML = '<section class="detail"><div class="wrap"><div class="empty">Could not load data/cves.json. Run: python tools/fetch.py</div></div></section>'; });
+  .catch(() => { $('#app').innerHTML = '<section class="detail"><div class="wrap"><div class="empty">Could not load the data. Refresh the page.<br><span dir="rtl">تعذّر تحميل البيانات. حدّث الصفحة.</span></div></div></section>'; });
 })();

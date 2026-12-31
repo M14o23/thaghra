@@ -1,11 +1,13 @@
 # generated data: rebuilt by the scripts, kept out of the repository
 data/index/
+data/v/
 data/cache/
 data/raw/
 data/kev.json
 data/stats.json
 data/vendors.json
 data/exploits.json
+data/exlist.json
 data/update.log
 *.tmp
 # old design drafts
