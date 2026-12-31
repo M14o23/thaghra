@@ -320,3 +320,65 @@ td+td,th+th{padding-inline-start:14px}
   .lang button{padding:5px 15px}.hints button{padding:4px 14px}
   .tools select,.inp{min-height:44px}
 }
+
+/* management report: a sheet on screen, a document on paper */
+.report{background:var(--soft)}
+#rbody{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 24px 60px -30px rgba(27,27,60,.28);max-width:1040px;margin:0 auto}
+#rbody>.empty{border:0}
+.report .rbar{max-width:1040px;margin:0 auto 18px}
+.rhead{background:var(--ink);color:#fff;border:0;border-radius:16px;padding:28px 30px;align-items:center;position:relative;overflow:hidden}
+.rhead::after{content:"";position:absolute;inset-inline-end:-90px;top:-120px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(255,255,255,.13);pointer-events:none}
+.rhead small{color:#FF8AA0}.rhead h1{color:#fff}.rhead p{color:rgba(255,255,255,.74)}
+.rmeta{position:relative;z-index:1;padding-inline-start:24px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.rmeta span{color:rgba(255,255,255,.6)}.rmeta b{color:#fff}
+.rmeta input{color:#fff;border-bottom-color:rgba(255,255,255,.35)}.rmeta input::placeholder{color:rgba(255,255,255,.45)}
+.report .triage{margin:18px 0 6px}
+.report .tile{background:var(--soft);border-color:transparent;border-radius:14px}
+.rh{display:flex;align-items:center;gap:10px}.rh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.rsum{line-height:1.7}
+.rt{width:100%;table-layout:fixed}.rt td{overflow-wrap:anywhere}
+.rt tbody tr:nth-child(even) td{background:#FAFAFD}
+.rsign{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.rsign span{display:block;font-size:13px;font-weight:700}
+.rsign i{display:block;height:44px;border-bottom:1.5px solid var(--ink)}
+.rsign em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px}
+.rfoot{display:flex;justify-content:space-between;margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:960px){.rmeta{border:0;padding:0}}
+@media(max-width:640px){#rbody{padding:16px;border-radius:16px}.rhead{padding:20px}.rsign{grid-template-columns:1fr}.rt{table-layout:auto}}
+@page{size:A4;margin:13mm 12mm 15mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body,.report{background:#fff!important}
+  body{font-size:10pt}
+  .detail{padding:0!important}.wrap{max-width:none!important;padding:0!important}
+  #rbody{border:0;border-radius:0;padding:0;box-shadow:none;max-width:none}
+  .rhead{display:grid!important;grid-template-columns:minmax(0,1fr) 190px!important;gap:20px;padding:20px 24px;border-radius:12px;align-items:center}
+  .rhead h1{font-size:23pt}.rhead p{font-size:10pt;margin-top:6px}
+  .rmeta{font-size:9.5pt;gap:8px;min-width:0;padding-inline-start:18px!important;border-inline-start:1px solid rgba(255,255,255,.18)!important}
+  .rmeta span{font-size:8pt}.rmeta input{border:0!important;padding:0}
+  .report .triage{grid-template-columns:repeat(4,1fr)!important;gap:8px;margin:12px 0 4px}
+  .report .tile{padding:10px 12px;border-radius:10px}.report .tile small{font-size:7.5pt}.report .tile b{font-size:19pt;margin-top:3px}
+  .rh{font-size:12pt;margin:16px 0 6px;break-after:avoid}
+  .rsum{font-size:10pt;gap:2px;line-height:1.55}.rsum.small{font-size:8.5pt}
+  .rt{table-layout:fixed!important;margin-top:12px;border-radius:10px}
+  .rt thead{display:table-header-group}
+  .rt th{font-size:8pt;padding:7px 9px}
+  .rt td{font-size:8.8pt;padding:8px 9px;line-height:1.42}
+  .rt tr{break-inside:avoid}
+  .rt .chip{font-size:7.5pt;padding:2px 7px}.rt .cid{font-size:8.8pt}
+  .rsign{grid-template-columns:repeat(3,1fr)!important;margin-top:22px;break-inside:avoid}
+  .rsign span{font-size:9.5pt}.rsign i{height:36px}.rsign em{font-size:8pt}
+  .rfoot{font-size:8pt;margin-top:16px}
+  a{color:inherit;text-decoration:none}
+}
+
+.rorgp{display:none}
+@media print{
+  .rmeta input{display:none!important}.rorgp{display:block;font-weight:600;overflow-wrap:anywhere}
+  .rmeta label:has(.rorgp:empty){display:none}
+  .rhead{grid-template-columns:minmax(0,1fr) 215px!important}
+  .rt{border:0!important;overflow:visible}.rt td{border-top:0;border-bottom:1px solid var(--line)}
+  .rt th:first-child{border-start-start-radius:10px}.rt th:last-child{border-start-end-radius:10px}
+}
+
+@media(min-width:961px){.rmeta{min-width:280px}}

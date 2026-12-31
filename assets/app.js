@@ -55,6 +55,7 @@ en: {
   ab6_h:'Contact', ab6:'Found a mistake or have an idea? Message me on LinkedIn.',
   nav_about:'About', rss:'RSS', s1_h:'New exploited CVEs, every day', s1_p:'Every day the site picks up the vulnerabilities attackers have started using.', s2_h:'We enrich each CVE', s2_p:'Affected and fixed versions, the vendor solution and workaround, severity scores and Saudi NCA alerts.', s3_h:'You get the mitigation', s3_p:'Which version to update to, what the vendor recommends, and what to do until you update.',
   f_kev:'Exploited in attacks', f_ex:'Public exploit code',
+  rep_sign1:'Prepared by', rep_sign2:'Reviewed by', rep_sign3:'Approved by', rep_sign_d:'Name, signature and date',
   nav_all:'All CVEs', nav_my:'My products', nav_stats:'Statistics', loading:'Loading…', home_all:'Search the full repository →', 
   all_h:'All CVEs', all_p:'Every published CVE, searchable.', all_sub:(n,d)=>`${n} CVEs, updated ${d}. Open any CVE for its details and fix.`, all_years:'All years', all_months:'All months', all_kev:'Exploited only', all_need_q:'Type at least 3 characters, then press Search, to search all years.', all_prog:(a,b,n)=>`Searching ${a} of ${b} months · ${n} matches`, all_none:'The repository index is not built yet. Run: python tools/build_index.py', all_ph:'Search by CVE number, vendor, product or keyword', sev_all:'Any severity',
   not_kev:'No known exploitation', t_notkev_v:'Not listed', t_notkev_s:'No exploitation recorded so far', t_pub:'Published', 
@@ -130,6 +131,7 @@ ar: {
   ab6_h:'للتواصل', ab6:'وجدت خطأ أو عندك فكرة؟ راسلني على لينكدإن.',
   nav_about:'عن الموقع', rss:'RSS', s1_h:'الثغرات المستغلة الجديدة كل يوم', s1_p:'كل يوم يلتقط الموقع الثغرات التي بدأ المهاجمون يستغلونها.', s2_h:'نضيف تفاصيل كل ثغرة', s2_p:'الإصدارات المتأثرة والآمنة، وحل الشركة والحل المؤقت، ودرجات الخطورة، وتنبيهات الهيئة الوطنية للأمن السيبراني.', s3_h:'تحصل على الحل', s3_p:'إلى أي إصدار تحدّث، وماذا توصي الشركة، وماذا تفعل قبل التحديث.',
   f_kev:'مستغلة في هجمات', f_ex:'لها كود استغلال منشور',
+  rep_sign1:'أعدّه', rep_sign2:'راجعه', rep_sign3:'اعتمده', rep_sign_d:'الاسم والتوقيع والتاريخ',
   nav_all:'كل الثغرات', nav_my:'منتجاتي', nav_stats:'الإحصائيات', loading:'جارٍ التحميل…', home_all:'ابحث في المستودع الكامل ←', 
   all_h:'كل الثغرات', all_p:'كل الثغرات المنشورة، مع البحث.', all_sub:(n,d)=>`${n} ثغرة، آخر تحديث ${d}. افتح أي ثغرة لعرض تفاصيلها وحلها.`, all_years:'كل السنوات', all_months:'كل الشهور', all_kev:'المستغلة فقط', all_need_q:'اكتب 3 أحرف على الأقل ثم اضغط بحث للبحث في كل السنوات.', all_prog:(a,b,n)=>`جارٍ البحث: ${a} من ${b} شهر · ${n} نتيجة`, all_none:'فهرس المستودع لم يُبنَ بعد. شغّل: python tools/build_index.py', all_ph:'ابحث برقم الثغرة أو الشركة أو المنتج أو كلمة', sev_all:'كل درجات الخطورة',
   not_kev:'لا يوجد استغلال معروف', t_notkev_v:'غير مدرجة', t_notkev_s:'لم يُسجَّل استغلال حتى الآن', t_pub:'تاريخ النشر', 
@@ -630,23 +632,25 @@ async function reportRun(id) {
   list.sort((a, b) => ord[priority(a)] - ord[priority(b)] || ((b.cvss && b.cvss.score) || 0) - ((a.cvss && a.cvss.score) || 0));
   const c = k => list.filter(x => priority(x) === k).length, kev = list.filter(x => x.kev).length, out = list.filter(x => impact(x).outage).length;
   const today = new Date().toISOString().slice(0, 10), ar = S.lang === 'ar';
-  const scope = id ? t('rep_scope_one') : (S.myN ? t('rep_scope_my') : t('rep_scope_all'))(S.my.map(nice).join(', '), S.myN);
+  const scope = id ? t('rep_scope_one') : (S.myN ? t('rep_scope_my') : t('rep_scope_all'))(S.my.map(x => nice(x).replace(/\b[a-z]/g, c => c.toUpperCase())).join(', '), S.myN);
   const act = it => (it.fixed.length ? `<b>${esc(t('rep_upd'))}:</b> <span class="mono">${esc(it.fixed.slice(0, 4).join(' · '))}${it.fixed.length > 4 ? ' …' : ''}</span>` : `<b>${esc(t('rep_adv'))}</b>`)
     + (it.vendor_advisories[0] ? `<br><a class="lnk" href="${safeUrl(it.vendor_advisories[0])}" target="_blank" rel="noopener noreferrer">${esc(normUrl(it.vendor_advisories[0]).split('/')[0])} ↗</a>` : '');
   const imp = it => { const m = impact(it), x = t('imp')[m.kind]; return `<b>${esc(x[0])}</b><br>${esc(x[1])}<br><span class="mut">${esc(t('imp_win'))}: ${esc(x[2])}</span>${m.said ? `<br><span class="said">${esc(t('imp_vendor'))}</span>` : ''}`; };
   const one = id && list[0];
   $('#rbody').innerHTML = `
   <div class="rhead"><div><small>Thaghra${ar ? ' · ثغرة' : ''}</small><h1>${esc(t('rep_h'))}</h1><p>${esc(scope)}</p></div>
-    <div class="rmeta"><div><span>${esc(t('rep_date'))}</span><b>${esc(fmtDate(today))}</b></div><label><span>${esc(t('rep_for'))}</span><input id="rorg" type="text" value="${esc(localStorage.getItem('thaghra.org') || '')}" placeholder="${esc(t('rep_org_ph'))}"></label></div></div>
+    <div class="rmeta"><div><span>${esc(t('rep_date'))}</span><b>${esc(fmtDate(today))}</b></div><label><span>${esc(t('rep_for'))}</span><input id="rorg" type="text" value="${esc(localStorage.getItem('thaghra.org') || '')}" placeholder="${esc(t('rep_org_ph'))}"><b class="rorgp" id="rorgp">${esc(localStorage.getItem('thaghra.org') || '')}</b></label></div></div>
   <div class="triage"><div class="tile"><small>${esc(t('rep_t_total'))}</small><b>${num(list.length)}</b></div><div class="tile" style="--sev:var(--red2)"><small>${esc(t('rep_t_now'))}</small><b>${num(c('now'))}</b></div><div class="tile" style="--sev:var(--high)"><small>${esc(t('rep_t_week'))}</small><b>${num(c('week'))}</b></div><div class="tile"><small>${esc(t('rep_t_restart'))}</small><b>${num(out)}</b></div></div>
   <h2 class="rh">${esc(t('rep_sum'))}</h2>
   <ul class="rsum"><li>${esc(t('rep_s1')(list.length, kev))}</li><li>${esc(t('rep_s2')(c('now'), c('week')))}</li><li>${esc(t('rep_s3')(out))}</li><li>${esc(t('rep_s4'))}</li>${total > list.length ? `<li>${esc(t('rep_top')(list.length, num(total)))}</li>` : ''}</ul>
-  <table class="rt"><thead><tr><th>${esc(t('rep_c_cve'))}</th><th>${esc(t('rep_c_sev'))}</th><th>${esc(t('rep_c_prio'))}</th><th>${esc(t('rep_c_act'))}</th><th>${esc(t('rep_c_imp'))}</th></tr></thead><tbody>
+  <table class="rt"><colgroup><col style="width:20%"><col style="width:11%"><col style="width:11%"><col style="width:29%"><col style="width:29%"></colgroup><thead><tr><th>${esc(t('rep_c_cve'))}</th><th>${esc(t('rep_c_sev'))}</th><th>${esc(t('rep_c_prio'))}</th><th>${esc(t('rep_c_act'))}</th><th>${esc(t('rep_c_imp'))}</th></tr></thead><tbody>
   ${list.map(it => { const sv = it.cvss ? it.cvss.severity : ''; return `<tr><td><a class="cid" href="#/cve/${esc(it.id)}">${esc(it.id)}</a><br><b class="cap">${esc(it.vendor ? prod(it) : '')}</b>${it.kev ? `<br><span class="chip red">${esc(t('exploited'))}</span>` : ''}</td><td>${sv ? `<span class="chip sev" style="--sev:${SEV[sv]}">${esc(t('sev')[sv])}</span><br>` : ''}<span class="mut">CVSS ${it.cvss ? it.cvss.score.toFixed(1) : '–'}</span></td><td>${prioChip(it)}</td><td>${act(it)}</td><td>${imp(it)}</td></tr>`; }).join('')}
   </tbody></table>
   ${one ? `<h2 class="rh">${esc(t('rep_interim'))}</h2><ul class="rsum">${guidance(one).map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>` : ''}
   <h2 class="rh">${esc(t('rep_notes'))}</h2>
-  <ul class="rsum small"><li>${esc(t('prio_from'))}</li><li>${esc(t('imp_from'))}</li></ul>`;
+  <ul class="rsum small"><li>${esc(t('prio_from'))}</li><li>${esc(t('imp_from'))}</li></ul>
+  <div class="rsign">${['rep_sign1', 'rep_sign2', 'rep_sign3'].map(k => `<div><span>${esc(t(k))}</span><i></i><em>${esc(t('rep_sign_d'))}</em></div>`).join('')}</div>
+  <div class="rfoot"><span>Thaghra${ar ? ' · ثغرة' : ''}</span><span>${esc(fmtDate(today))}</span></div>`;
 }
 
 /* About */
@@ -766,7 +770,7 @@ document.addEventListener('input', e => {
   if (id === 'q') { S.q = e.target.value; S.shown = 12; refreshList(); }
   if (id === 'aq') { S.all.q = e.target.value; if (S.all.y !== 'all') { clearTimeout(deb); deb = setTimeout(() => { S.all.shown = 50; allRun(); }, 280); } }
   if (id === 'vq') { clearTimeout(deb); deb = setTimeout(() => vendorSearch(e.target.value), 200); }
-  if (id === 'rorg') localStorage.setItem('thaghra.org', e.target.value);
+  if (id === 'rorg') { localStorage.setItem('thaghra.org', e.target.value); $('#rorgp').textContent = e.target.value; }
 });
 document.addEventListener('change', e => {
   const id = e.target.id, A = S.all;
