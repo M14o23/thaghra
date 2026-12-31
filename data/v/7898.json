@@ -1,0 +1,1 @@
+[["CVE-2026-59341",4.2,"2026-09-15","sealed-secrets"],["CVE-2026-47847",5.3,"2026-06-18","bitnami/mariadb-galera|bitnami/mariadb-galera_helm_chart"],["CVE-2026-47846",9.8,"2026-06-18","bitnami/cassandra"],["CVE-2026-22728",4.9,"2026-02-26","sealed-secrets"],["CVE-2021-21979",7.3,"2021-03-03","containers"]]

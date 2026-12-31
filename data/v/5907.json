@@ -1,0 +1,1 @@
+[["CVE-2026-25612",6.5,"2026-02-10","mongodb_server"],["CVE-2026-25611",7.5,"2026-02-10","mongodb_server"],["CVE-2026-2303",6.5,"2026-02-10","mongodb_go_driver"],["CVE-2026-2302",6.5,"2026-02-10","mongodb_ruby_driver"],["CVE-2025-11535",8.8,"2025-10-08","mongodb_connector_for_bi"],["CVE-2025-10491",7.8,"2025-09-15","mongodb_server"],["CVE-2024-6383",5.3,"2024-07-03","libbson"]]

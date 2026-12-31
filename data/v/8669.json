@@ -1,0 +1,1 @@
+[["CVE-2026-161198",7.7,"2026-12-28","cube"],["CVE-2026-161196",7.7,"2026-12-28","cube"],["CVE-2026-161194",7.7,"2026-12-28","cube"],["CVE-2026-158315",8.1,"2026-12-23","cube|@cubejs-backend/api-gateway|@cubejs-backend/schema-compiler|@cubejs-backend/server-core|@cubejs-backend/shared"],["CVE-2026-158314",7.5,"2026-12-23","cube|@cubejs-backend/native"]]
