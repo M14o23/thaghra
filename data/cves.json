@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31 10:16 UTC",
+ "generated": "2026-12-31 12:06 UTC",
  "kev_version": "2026.12.30",
  "stats": {
   "kev_total": 1882,
   "added_month": 72,
   "added_year": 398,
   "ransomware": 366,
-  "nca_alerts": 465
+  "nca_alerts": 710
  },
  "items": [
   {

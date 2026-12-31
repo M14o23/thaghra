@@ -14,6 +14,7 @@ Usage:  python tools/fetch.py [count]
 import html, json, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -235,13 +236,22 @@ def ssvc(adps):
     return {}
 
 
-def build(kev_item, old=None):
+def build(kev_item, old=None, cached=False):
     cid = kev_item["cveID"]
-    rec = get(CVE_URL + cid) or {}
+    raw = RAW / f"{cid}.json"
+    rec = {}
+    if cached and raw.exists():
+        try:
+            rec = json.loads(raw.read_text(encoding="utf-8"))
+        except ValueError:
+            rec = {}
+    if not rec.get("containers"):
+        rec = get(CVE_URL + cid) or {}
+        if rec.get("containers"):
+            raw.write_text(json.dumps(rec), encoding="utf-8")
     if not rec.get("containers") and old:
         print("   record unreachable, keeping previous data for", cid)
         return old
-    (RAW / f"{cid}.json").write_text(json.dumps(rec), encoding="utf-8")
     c = rec.get("containers") or {}
     cna = c.get("cna") or {}
     adps = c.get("adp") or []
@@ -299,6 +309,34 @@ def build(kev_item, old=None):
     }
 
 
+def brief(it):
+    """Short row for the home list. The full details load when the CVE is opened."""
+    cv = it.get("cvss")
+    return {
+        "id": it["id"], "vendor": it["vendor"], "product": it["product"], "name": it["name"], "title": it["title"],
+        "summary": (it["summary"] or it["description"])[:240],
+        "cvss": {"score": cv["score"], "severity": cv["severity"], "vector": cv.get("vector", "")} if cv else None,
+        "epss": it.get("epss"),
+        "kev": {"added": it["kev"]["added"], "ransomware": it["kev"]["ransomware"]},
+        "fixed": it["fixed"][:1], "solutions": it["solutions"][:1] and [1],
+        "nca": [1] if it.get("nca") else [],
+        "brief": True,
+    }
+
+
+def epss_for(items):
+    for i in range(0, len(items), 80):
+        part = items[i:i + 80]
+        ep = get(EPSS_URL + ",".join(x["id"] for x in part)) or {}
+        scores = {d["cve"]: d for d in ep.get("data") or []}
+        for it in part:
+            sc = scores.get(it["id"])
+            if sc:
+                it["epss"] = {"score": float(sc["epss"]), "percentile": float(sc["percentile"]), "date": sc.get("date", "")}
+            elif "epss" not in it:
+                it["epss"] = None
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--nca-back":
         return nca_backfill(int(sys.argv[2]))
@@ -324,14 +362,7 @@ def main():
         items.append(build(k, prev.get(k["cveID"])))
         print(f"{i:>3}/{len(newest)} {k['cveID']}")
         time.sleep(0.25)
-    ep = get(EPSS_URL + ",".join(x["id"] for x in items)) or {}
-    scores = {d["cve"]: d for d in ep.get("data") or []}
-    for it in items:
-        s = scores.get(it["id"])
-        if s:
-            it["epss"] = {"score": float(s["epss"]), "percentile": float(s["percentile"]), "date": s.get("date", "")}
-        elif "epss" not in it:
-            it["epss"] = None
+    epss_for(items)
     try:
         alerts = nca_refresh()
     except Exception as e:  # never let the NCA step break the main refresh
@@ -358,6 +389,19 @@ def main():
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(out_path)
     print("wrote data/cves.json:", len(items), "CVEs")
+    # every other exploited CVE, as short rows (records are cached in data/raw after the first run)
+    have = {x["id"] for x in items}
+    rest = sorted((v for v in vulns if v["cveID"] not in have), key=lambda v: (v["dateAdded"], v["cveID"]), reverse=True)
+    with ThreadPoolExecutor(6) as ex:
+        older = list(ex.map(lambda k: build(k, None, True), rest))
+    epss_for(older)
+    for it in older:
+        it["nca"] = nca_match(it, alerts)
+    lp = DATA / "kevlist.json"
+    tmp = lp.with_suffix(".tmp")
+    tmp.write_text(json.dumps([brief(x) for x in older], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(lp)
+    print("wrote data/kevlist.json:", len(older), "CVEs")
 
 
 if __name__ == "__main__":

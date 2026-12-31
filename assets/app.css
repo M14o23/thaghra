@@ -300,3 +300,7 @@ td+td,th+th{padding-inline-start:14px}
 
 .foot .in{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
 .foot .in:hover{color:var(--red2)}
+
+.d-grid>*{min-width:0}
+#xtra .body{overflow-x:auto}
+.d-grid .refs a,.d-grid td{overflow-wrap:anywhere}

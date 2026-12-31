@@ -135,7 +135,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SEV = {CRITICAL:'var(--crit)', HIGH:'var(--high)', MEDIUM:'var(--med)', LOW:'var(--low)'};
-const S = {lang: localStorage.getItem('thaghra.lang') || 'en', filter:'all', q:'', sort:'new', shown:12, data:null, live:{}, extra:{}, kev:null,
+const S = {lang: localStorage.getItem('thaghra.lang') || 'en', filter:'all', q:'', sort:'new', shown:12, data:null, live:{}, extra:{}, brief:[], kev:null,
   all:{y:null, m:null, q:'', sev:'all', kev:false, shown:50}, my:(() => { try { return JSON.parse(localStorage.getItem('thaghra.my') || '[]'); } catch (e) { return []; } })(), mySet:new Set(), myN:12, myShown:50};
 const t = k => T[S.lang][k];
 const fmtDate = d => { if (!d) return t('na'); const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}); };
@@ -163,7 +163,7 @@ const svg = (p, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" 
 
 function items() {
   const q = S.q.trim().toLowerCase();
-  let a = S.data.items.filter(FILTERS[S.filter]);
+  let a = S.data.items.concat(S.brief).filter(FILTERS[S.filter]);
   if (q) a = a.filter(it => [it.id, it.vendor, it.product, title(it), it.name].join(' ').toLowerCase().includes(q));
   const by = {
     new: (x, y) => y.kev.added.localeCompare(x.kev.added),
@@ -204,7 +204,7 @@ function listHTML() {
 function listHead() { const a = items(); return esc(t('showing')(Math.min(S.shown, a.length), a.length)); }
 
 function home() {
-  const d = S.data, st = d.stats, all = d.items;
+  const d = S.data, st = d.stats, all = d.items.concat(S.brief);
   const vendors = [...new Set(all.map(x => x.vendor))].slice(0, 5);
   return `
 <section class="hero">
@@ -732,6 +732,13 @@ document.addEventListener('submit', e => {
 });
 addEventListener('hashchange', () => render(false));
 
-fetch('data/cves.json', {cache: 'no-store'}).then(r => r.json()).then(d => { S.data = d; render(false); })
+fetch('data/cves.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  S.data = d; render(false);
+  fetch('data/kevlist.json').then(r => r.ok ? r.json() : []).then(l => {
+    const have = new Set(d.items.map(x => x.id));
+    S.brief = l.filter(x => !have.has(x.id));
+    if (route().v === 'home' && $('#list')) { refreshList(); $$('.tab').forEach(b => { const n = $('.n', b); if (n) n.textContent = num(d.items.concat(S.brief).filter(FILTERS[b.dataset.f]).length); }); }
+  }).catch(() => {});
+})
   .catch(() => { $('#app').innerHTML = '<section class="detail"><div class="wrap"><div class="empty">Could not load data/cves.json. Run: python tools/fetch.py</div></div></section>'; });
 })();
